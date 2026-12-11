@@ -121,7 +121,7 @@ internal static class AirportCountryNames
             ["KM"] = "葛摩 科摩罗 Comoros",
             ["KN"] = "聖克里斯多福及尼維斯 圣基茨和尼维斯 St. Kitts & Nevis",
             ["KP"] = "北韓 朝鲜 North Korea",
-            ["KR"] = "南韓 韩国 South Korea",
+            ["KR"] = "南韓 韓國 韩国 South Korea",
             ["KW"] = "科威特 Kuwait",
             ["KY"] = "開曼群島 开曼群岛 Cayman Islands",
             ["KZ"] = "哈薩克 哈萨克斯坦 Kazakhstan",

@@ -738,17 +738,20 @@ public sealed class TdxTransitProviderTests
 
         var result = await provider.GetRailArrivalsAsync("3470", true, CancellationToken.None);
 
-        Assert.Equal(20, result.Data.Count);
-        Assert.Equal(10, result.Data.Count(item => item.Direction == 0));
-        Assert.Equal(10, result.Data.Count(item => item.Direction == 1));
-        Assert.Equal(10, result.Data.Count(item => item.Heading == "north"));
-        Assert.Equal(10, result.Data.Count(item => item.Heading == "south"));
+        Assert.Equal(22, result.Data.Count);
+        Assert.Equal(11, result.Data.Count(item => item.Direction == 0));
+        Assert.Equal(11, result.Data.Count(item => item.Direction == 1));
+        Assert.Equal(11, result.Data.Count(item => item.Heading == "north"));
+        Assert.Equal(11, result.Data.Count(item => item.Heading == "south"));
         var liveArrival = Assert.Single(result.Data, item => item.RouteName == "N00");
         Assert.Equal(DateTimeOffset.Parse("2026-09-23T02:13:00Z"), liveArrival.EstimatedAt);
         Assert.Contains(result.Data, item =>
             item.RouteName == "S00" &&
             item.ScheduledAt == DateTimeOffset.Parse("2026-09-23T10:00:00Z"));
-        Assert.DoesNotContain(result.Data, item => item.RouteName is "N10" or "N11" or "S10" or "S11");
+        Assert.DoesNotContain(result.Data, item => item.RouteName is "N10" or "S10");
+        Assert.Equal(2, result.Data.Count(item => item.IsLastService));
+        Assert.All(result.Data.Where(item => item.IsLastService), item =>
+            Assert.Contains(item.RouteName, new[] { "N11", "S11" }));
         Assert.Equal("realtime", result.DataStatus);
     }
 
