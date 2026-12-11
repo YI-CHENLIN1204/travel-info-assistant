@@ -19,7 +19,7 @@ public sealed class NcdrApiClientTests
         var now = DateTimeOffset.Parse("2026-10-23T13:00:00Z");
         var client = new NcdrApiClient(
             new StubHttpClientFactory(httpClient),
-            Options.Create(new NcdrOptions()),
+            Microsoft.Extensions.Options.Options.Create(new NcdrOptions()),
             new FixedTimeProvider(now));
 
         var result = await client.GetActiveAlertsAsync("臺北市", CancellationToken.None);

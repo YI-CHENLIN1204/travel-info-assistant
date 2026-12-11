@@ -573,7 +573,7 @@ public sealed class TdxTransitProviderTests
         var result = await provider.GetRailArrivalsAsync("1000", realtime, CancellationToken.None);
 
         Assert.Equal(new[] { "123", "125" }, result.Data.Select(item => item.RouteName));
-        var cancelled = Assert.Single(result.Data.Where(item => item.RouteName == "125"));
+        var cancelled = Assert.Single(result.Data, item => item.RouteName == "125");
         Assert.Equal("停駛", cancelled.ServiceStatus);
         Assert.Equal(now.AddMinutes(20), cancelled.ScheduledAt);
         Assert.Null(cancelled.EstimatedAt);
@@ -581,7 +581,7 @@ public sealed class TdxTransitProviderTests
         if (allSuspended)
             Assert.DoesNotContain(result.Data, item => item.IsLastService);
         else
-            Assert.Equal("123", Assert.Single(result.Data.Where(item => item.IsLastService)).RouteName);
+            Assert.Equal("123", Assert.Single(result.Data, item => item.IsLastService).RouteName);
     }
 
     [Fact]

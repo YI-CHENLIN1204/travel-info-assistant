@@ -19,7 +19,7 @@ public sealed class HkoApiClientTests
         };
         var client = new HkoApiClient(
             new StubHttpClientFactory(httpClient),
-            Options.Create(new HkoOptions()),
+            Microsoft.Extensions.Options.Options.Create(new HkoOptions()),
             new FixedTimeProvider(now));
 
         var result = await client.GetAlertBundleAsync(CancellationToken.None);

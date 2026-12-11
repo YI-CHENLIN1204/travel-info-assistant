@@ -19,7 +19,7 @@ public sealed class JmaApiClientTests
         };
         var client = new JmaApiClient(
             new StubHttpClientFactory(httpClient),
-            Options.Create(new JmaOptions()),
+            Microsoft.Extensions.Options.Options.Create(new JmaOptions()),
             new FixedTimeProvider(now));
 
         var result = await client.GetTokyoAlertDocumentsAsync(CancellationToken.None);
